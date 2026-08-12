@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASN — Plusieurs univers. Une seule plateforme.</title>
+<meta name="description" content="WASN rassemble mes projets, formations, ressources et opportunités pour créer, apprendre et réussir en Afrique de l'Ouest.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WASN — Plusieurs univers. Une seule plateforme.">
+<meta property="og:description" content="Streaming, photographie, boutique, formations — tous mes projets réunis au même endroit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WASN — Plusieurs univers. Une seule plateforme.">
+<meta name="twitter:description" content="Streaming, photographie, boutique, formations — tous mes projets réunis au même endroit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo: #1B1F3B;
+    --indigo-deep: #12152C;
+    --rouille: #B5451E;
+    --or: #E8A93B;
+    --teal: #0F5257;
+    --sable: #F2E8D5;
+    --sable-dim: #D9CDAE;
+    --text-dim: rgba(242,232,213,0.65);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Manrope', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--indigo);
+    color: var(--sable);
+    font-family: var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(27,31,59,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(242,232,213,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px;
+    max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    font-family: var(--display);
+    font-weight:700;
+    font-size:1.35rem;
+    letter-spacing:0.02em;
+  }
+  .logo span{ color: var(--or); }
+  .nav-links{ display:flex; gap:36px; }
+  .nav-links a{
+    font-size:0.95rem; font-weight:500;
+    color: var(--text-dim);
+    transition: color .2s;
+  }
+  .nav-links a:hover{ color: var(--or); }
+  .nav-toggle{ display:none; background:none; border:0; color:var(--sable); font-size:1.5rem; cursor:pointer; }
+
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      background: var(--indigo-deep);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .nav-links.open{ max-height:320px; }
+    .nav-links a{ padding:16px 24px; border-bottom:1px solid rgba(242,232,213,0.06); }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- HERO / CONSTELLATION ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:center;
+    padding:80px 0 60px;
+    overflow:hidden;
+  }
+
+  .hero-grain{
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(232,169,59,0.10), transparent 45%),
+                       radial-gradient(circle at 80% 70%, rgba(15,82,87,0.28), transparent 50%);
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:40px;
+    align-items:center;
+    width:100%;
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--display);
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color: var(--or);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:1px; background: var(--or);
+  }
+
+  .hero h1{
+    font-family: var(--display);
+    font-weight:700;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color: var(--or);
+  }
+
+  .hero p{
+    font-size:1.08rem;
+    color: var(--text-dim);
+    max-width:460px;
+    margin-bottom:34px;
+  }
+
+  .btn-row{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-block;
+    font-family: var(--display);
+    font-weight:600;
+    font-size:0.95rem;
+    padding:14px 28px;
+    border-radius:2px;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .btn-primary{
+    background: var(--or);
+    color: var(--indigo-deep);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); background:#f0b654; }
+  .btn-ghost{
+    border:1px solid rgba(242,232,213,0.3);
+    color: var(--sable);
+  }
+  .btn-ghost:hover{ border-color: var(--or); color: var(--or); }
+
+  /* Orbit visual */
+  .orbit-stage{
+    position:relative;
+    height:480px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .orbit-core{
+    position:absolute;
+    width:88px; height:88px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #f4c877, var(--or) 60%, var(--rouille) 100%);
+    box-shadow: 0 0 60px rgba(232,169,59,0.45);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--display); font-weight:700; color:var(--indigo-deep); font-size:0.85rem;
+    text-align:center; z-index:3;
+  }
+  .ring{
+    position:absolute;
+    border:1px dashed rgba(242,232,213,0.18);
+    border-radius:50%;
+    animation: spin linear infinite;
+  }
+  .ring1{ width:210px; height:210px; animation-duration:32s; }
+  .ring2{ width:340px; height:340px; animation-duration:48s; animation-direction:reverse; }
+  .ring3{ width:460px; height:460px; animation-duration:64s; }
+
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .node{
+    position:absolute;
+    top:50%; left:50%;
+    width:64px; height:64px;
+    margin:-32px 0 0 -32px;
+    border-radius:50%;
+    background: var(--indigo-deep);
+    border:1px solid rgba(242,232,213,0.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem;
+    animation: counter-spin linear infinite;
+    transition: border-color .2s, transform .2s;
+  }
+  .node:hover{ border-color: var(--or); transform: scale(1.12); }
+  @keyframes counter-spin{ to{ transform: rotate(-360deg); } }
+
+  .ring1 .node{ animation-duration:32s; }
+  .ring2 .node{ animation-duration:48s; }
+  .ring3 .node{ animation-duration:64s; }
+
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .orbit-stage{ height:340px; order:-1; }
+    .ring1{ width:150px; height:150px; }
+    .ring2{ width:240px; height:240px; }
+    .ring3{ width:320px; height:320px; }
+    .node{ width:52px; height:52px; margin:-26px 0 0 -26px; font-size:1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ring, .node{ animation: none; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:100px 0; }
+  .section-head{ max-width:600px; margin-bottom:56px; }
+  .section-tag{
+    font-family: var(--display);
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color: var(--teal-bright, var(--or));
+    margin-bottom:14px;
+  }
+  section#opportunites .section-tag,
+  section#ressources-gratuites .section-tag{ color:#5fb8ba; }
+
+  .section-head h2{
+    font-family: var(--display);
+    font-weight:700;
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    letter-spacing:-0.01em;
+  }
+  .section-head p{ color: var(--text-dim); margin-top:14px; }
+
+  /* ---------- UNIVERS GRID ---------- */
+  #univers{ background: var(--indigo-deep); }
+
+  .univers-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:22px;
+  }
+
+  .u-card{
+    position:relative;
+    background: linear-gradient(160deg, rgba(242,232,213,0.05), rgba(242,232,213,0.015));
+    border:1px solid rgba(242,232,213,0.1);
+    border-radius:4px;
+    padding:30px 26px;
+    transition: border-color .2s, transform .2s;
+  }
+  .u-card:hover{ border-color: var(--or); transform: translateY(-4px); }
+
+  .u-card .u-mark{
+    font-size:1.7rem;
+    margin-bottom:18px;
+  }
+  .u-card h3{
+    font-family: var(--display);
+    font-size:1.15rem;
+    margin-bottom:10px;
+  }
+  .u-card p{
+    font-size:0.92rem;
+    color: var(--text-dim);
+    margin-bottom:20px;
+  }
+  .u-card a.u-link{
+    font-size:0.85rem;
+    font-weight:600;
+    color: var(--or);
+    border-bottom:1px solid transparent;
+  }
+  .u-card a.u-link:hover{ border-color: var(--or); }
+  .u-card .u-bar{
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: var(--u-color, var(--or));
+    border-radius:4px 4px 0 0;
+  }
+
+  /* ---------- RESSOURCES ---------- */
+  #ressources-gratuites{ background: var(--indigo); }
+  .res-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap:18px;
+  }
+  .res-item{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:22px;
+    background: rgba(15,82,87,0.12);
+    border-left:2px solid var(--teal);
+    border-radius:2px;
+  }
+  .res-item .res-icon{ font-size:1.3rem; }
+  .res-item h4{ font-family: var(--display); font-size:1rem; margin-bottom:6px; }
+  .res-item p{ font-size:0.88rem; color: var(--text-dim); }
+
+  /* ---------- OPPORTUNITES ---------- */
+  #opportunites{ background: var(--indigo-deep); }
+  .opp-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+  }
+  .opp-card{
+    padding:26px;
+    border:1px solid rgba(242,232,213,0.1);
+    border-radius:4px;
+    background: rgba(181,69,30,0.08);
+  }
+  .opp-card .opp-tag{
+    display:inline-block;
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color: var(--rouille);
+    background: rgba(181,69,30,0.15);
+    padding:4px 10px; border-radius:20px;
+    margin-bottom:14px;
+  }
+  .opp-card h4{ font-family: var(--display); font-size:1.05rem; margin-bottom:8px; }
+  .opp-card p{ font-size:0.9rem; color: var(--text-dim); margin-bottom:16px; }
+
+  /* ---------- ABOUT ---------- */
+  #about{
+    background: var(--sable);
+    color: var(--indigo-deep);
+  }
+  #about .section-tag{ color: var(--rouille); }
+  #about .about-inner{
+    display:grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap:50px;
+    align-items:center;
+  }
+  #about h2{ font-family: var(--display); font-weight:700; font-size:clamp(1.8rem,3.4vw,2.4rem); margin-bottom:20px; line-height:1.15; }
+  #about p{ color: rgba(27,31,59,0.72); margin-bottom:16px; font-size:1.02rem; }
+  .about-badge{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:6px;
+    background: linear-gradient(150deg, var(--indigo), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--display); font-weight:700; color:var(--sable);
+    font-size:1.3rem; text-align:center; padding:30px;
+  }
+  @media (max-width:760px){ #about .about-inner{ grid-template-columns:1fr; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--indigo-deep);
+    padding:50px 0 30px;
+    border-top:1px solid rgba(242,232,213,0.08);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px;
+  }
+  .footer-links{ display:flex; gap:24px; flex-wrap:wrap; }
+  .footer-links a{ font-size:0.85rem; color: var(--text-dim); }
+  .footer-links a:hover{ color: var(--or); }
+  .copyright{ font-size:0.8rem; color: rgba(242,232,213,0.4); margin-top:26px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">WA<span>SN</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#univers">Univers</a></li>
+      <li><a href="#ressources-gratuites">Ressources gratuites</a></li>
+      <li><a href="#opportunites">Opportunités</a></li>
+      <li><a href="#about">À propos</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">West Africa SN Production</div>
+      <h1>Plusieurs univers.<br><em>Une seule plateforme.</em></h1>
+      <p>Streaming, photographie, boutique, formations — je construis plusieurs projets à la fois depuis le Sénégal. WASN rassemble tout ce que je crée, au même endroit.</p>
+      <div class="btn-row">
+        <a href="#univers" class="btn btn-primary">Explorer les univers</a>
+        <a href="#ressources-gratuites" class="btn btn-ghost">Ressources gratuites</a>
+      </div>
+    </div>
+    <div class="orbit-stage" aria-hidden="true">
+      <div class="ring ring3"><div class="node" style="top:0;left:50%;">🛍️</div></div>
+      <div class="ring ring2">
+        <div class="node" style="top:0;left:50%;">🎬</div>
+        <div class="node" style="top:100%;left:50%;">📸</div>
+      </div>
+      <div class="ring ring1"><div class="node" style="top:0;left:50%;">🎓</div></div>
+      <div class="orbit-core">WASN</div>
+    </div>
+  </div>
+</section>
+
+<section id="univers">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Univers</div>
+      <h2>Mes projets, en un coup d'œil</h2>
+      <p>Chaque univers a sa propre identité — ensemble, ils forment WASN.</p>
+    </div>
+
+    <div class="univers-grid" id="universGrid"></div>
+  </div>
+</section>
+
+<section id="ressources-gratuites">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Ressources gratuites</div>
+      <h2>Pour apprendre, sans payer</h2>
+      <p>Guides, modèles et outils que je partage librement.</p>
+    </div>
+
+    <div class="res-list" id="resList"></div>
+  </div>
+</section>
+
+<section id="opportunites">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Opportunités</div>
+      <h2>Outils et partenaires recommandés</h2>
+      <p>Des services que j'utilise vraiment, avec parfois un avantage à la clé.</p>
+    </div>
+
+    <div class="opp-grid" id="oppGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-inner">
+    <div class="about-badge">WASN<br>Dakar, Sénégal</div>
+    <div>
+      <div class="section-tag">À propos</div>
+      <h2>Un producteur de contenu qui construit plusieurs mondes à la fois</h2>
+      <p>Je m'appelle Lamine Niass, créateur de contenu et entrepreneur basé au Sénégal. Sous le nom West Africa SN Production, je développe en parallèle une plateforme de streaming, une activité de photographie sportive, une boutique en ligne et des formations en marketing digital et e-commerce.</p>
+      <p>WASN est l'endroit où tout ça se retrouve : mes créations, mes ressources, et les outils qui m'aident à avancer — pour que tu puisses en profiter aussi.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="#" class="logo">WA<span>SN</span></a>
+      <ul class="footer-links">
+        <li><a href="#univers">Univers</a></li>
+        <li><a href="#ressources-gratuites">Ressources</a></li>
+        <li><a href="#opportunites">Opportunités</a></li>
+        <li><a href="#about">À propos</a></li>
+      </ul>
+    </div>
+    <div class="copyright">© 2026 West Africa SN Production (WASN). Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ZONE À MODIFIER FACILEMENT — pas besoin de toucher au CSS
+   ========================================================= */
+
+// 1. Tes univers / projets (cartes de la section "Univers")
+const univers = [
+  {
+    mark: "🎬",
+    color: "#B5451E",
+    title: "WASNFLIX",
+    desc: "La plateforme de streaming qui met en avant les séries et films africains. Bientôt disponible.",
+    link: "#",
+    linkLabel: "Découvrir →"
+  },
+  {
+    mark: "📸",
+    color: "#0F5257",
+    title: "BroBass Photographe",
+    desc: "Des images qui marquent : couverture d'événements sportifs, portraits d'athlètes et reportages professionnels.",
+    link: "https://wa.me/Brobassofficiel",
+    linkLabel: "Réserver une séance →"
+  },
+  {
+    mark: "🛍️",
+    color: "#E8A93B",
+    title: "West Africa Shop",
+    desc: "La boutique en ligne qui te livre les meilleurs produits, où que tu sois en Afrique de l'Ouest.",
+    link: "https://westafricagold.mychariow.shop",
+    linkLabel: "Visiter la boutique →"
+  },
+  {
+    mark: "🎓",
+    color: "#B5451E",
+    title: "Formations",
+    desc: "Des formations concrètes en marketing digital et e-commerce, adaptées aux outils locaux : Wave, Orange Money, Chariow.",
+    link: "https://westafricagold.mychariow.shop",
+    linkLabel: "Voir les formations →"
+  }
+];
+
+// 2. Tes ressources gratuites
+const ressources = [
+  {
+    icon: "📘",
+    title: "Guide marketing digital",
+    desc: "Tout pour lancer une présence en ligne efficace, pensé pour le marché ouest-africain."
+  },
+  {
+    icon: "🧾",
+    title: "Modèle de devis prestation",
+    desc: "Un modèle prêt à l'emploi pour chiffrer des prestations photo ou vidéo en quelques minutes."
+  },
+  {
+    icon: "🎨",
+    title: "Ebook illustré bilingue",
+    desc: "Alphabet français / wolof pour les 6-8 ans — un outil ludique à télécharger gratuitement."
+  }
+];
+
+// 3. Tes opportunités / affiliations
+const opportunites = [
+  {
+    tag: "Paiement",
+    title: "Wave",
+    desc: "Paye ou envoie de l'argent en toute simplicité, en quelques secondes.",
+    link: "https://pay.wave.com/m/M_sn_xRsezBm3vvgs/c/sn/"
+  },
+  {
+    tag: "E-commerce",
+    title: "Chariow",
+    desc: "La boutique en ligne clé en main pour vendre tes produits digitaux et physiques.",
+    link: "https://westafricagold.mychariow.shop"
+  },
+  {
+    tag: "Communication",
+    title: "WhatsApp Business",
+    desc: "Commande, questions, suivi — contacte-nous directement et obtiens une réponse rapide.",
+    link: "https://wa.me/Brobassofficiel"
+  }
+];
+
+/* ============ RENDU (ne pas modifier) ============ */
+
+const universGrid = document.getElementById('universGrid');
+univers.forEach(u => {
+  universGrid.insertAdjacentHTML('beforeend', `
+    <div class="u-card" style="--u-color:${u.color}">
+      <div class="u-bar"></div>
+      <div class="u-mark">${u.mark}</div>
+      <h3>${u.title}</h3>
+      <p>${u.desc}</p>
+      <a class="u-link" href="${u.link}">${u.linkLabel}</a>
+    </div>
+  `);
+});
+
+const resList = document.getElementById('resList');
+ressources.forEach(r => {
+  resList.insertAdjacentHTML('beforeend', `
+    <div class="res-item">
+      <div class="res-icon">${r.icon}</div>
+      <div>
+        <h4>${r.title}</h4>
+        <p>${r.desc}</p>
+      </div>
+    </div>
+  `);
+});
+
+const oppGrid = document.getElementById('oppGrid');
+opportunites.forEach(o => {
+  oppGrid.insertAdjacentHTML('beforeend', `
+    <div class="opp-card">
+      <span class="opp-tag">${o.tag}</span>
+      <h4>${o.title}</h4>
+      <p>${o.desc}</p>
+      <a class="btn btn-ghost" href="${o.link}" style="padding:9px 18px; font-size:0.82rem;">En savoir plus</a>
+    </div>
+  `);
+});
+
+// Menu mobile
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
